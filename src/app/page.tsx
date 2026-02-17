@@ -1,16 +1,57 @@
+
+'use client';
+
+import { useState } from 'react';
 import { Dumbbell } from 'lucide-react';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { ExerciseList } from '@/components/exercise-list';
 import { AITrainer } from '@/components/ai-trainer';
+import { UserWorkouts } from '@/components/user-workouts';
+import { Dashboard } from '@/components/dashboard';
+import { BottomNavigation } from '@/components/bottom-navigation';
+
+type Section = 'trainer' | 'exercises' | 'workouts' | 'dashboard';
 
 export default function Home() {
+  const [activeSection, setActiveSection] = useState<Section>('exercises');
+
+  const renderSection = () => {
+    switch (activeSection) {
+      case 'trainer':
+        return <AITrainer />;
+      case 'exercises':
+        return <ExerciseList />;
+      case 'workouts':
+        return <UserWorkouts />;
+      case 'dashboard':
+        return <Dashboard />;
+      default:
+        return <ExerciseList />;
+    }
+  };
+  
+  const getHeaderTitle = () => {
+    switch (activeSection) {
+      case 'trainer':
+        return 'AI Trainer';
+      case 'exercises':
+        return 'Exercise Library';
+      case 'workouts':
+        return 'My Workouts';
+      case 'dashboard':
+        return 'Progress Dashboard';
+      default:
+        return 'MuscleMentor';
+    }
+  };
+
   return (
-    <div className="min-h-screen w-full">
+    <div className="flex flex-col min-h-screen">
       <header className="sticky top-0 z-10 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-14 items-center">
           <div className="mr-4 flex items-center">
             <Dumbbell className="h-6 w-6 mr-2 text-primary" />
-            <h1 className="text-lg font-semibold tracking-tight">MuscleMentor</h1>
+            <h1 className="text-lg font-semibold tracking-tight">{getHeaderTitle()}</h1>
           </div>
           <div className="flex flex-1 items-center justify-end space-x-2">
             <ThemeToggle />
@@ -18,24 +59,11 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="container mx-auto p-4 md:p-8">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="lg:col-span-2">
-            <ExerciseList />
-          </div>
-          <div className="lg:col-span-1">
-            <AITrainer />
-          </div>
-        </div>
+      <main className="flex-1 container mx-auto p-4 md:p-8 pb-24">
+        {renderSection()}
       </main>
 
-      <footer className="border-t py-6 md:py-8">
-        <div className="container flex items-center justify-center">
-          <p className="text-center text-sm text-muted-foreground">
-            Built with ❤️ for the gym community.
-          </p>
-        </div>
-      </footer>
+      <BottomNavigation activeSection={activeSection} onSectionChange={setActiveSection} />
     </div>
   );
 }

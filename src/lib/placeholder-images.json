@@ -1,3 +1,154 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "chest_1",
+      "description": "Person doing push-ups",
+      "imageUrl": "https://images.unsplash.com/photo-1598971639058-fab3c3109a00?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwdXNoJTIwdXB8ZW58MHx8fHwxNzcxMjk5NTkzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "push up"
+    },
+    {
+      "id": "chest_2",
+      "description": "Person doing dumbbell bench press",
+      "imageUrl": "https://images.unsplash.com/photo-1534368270820-9de3d8053204?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxiZW5jaCUyMHByZXNzfGVufDB8fHx8MTc3MTIxNjU2MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bench press"
+    },
+    {
+      "id": "chest_3",
+      "description": "Person doing incline dumbbell press",
+      "imageUrl": "https://images.unsplash.com/photo-1567345199149-d36e1684ebc9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxpbmNsaW5lJTIwcHJlc3N8ZW58MHx8fHwxNzcxMjk5NTkzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "incline press"
+    },
+    {
+      "id": "chest_4",
+      "description": "Person doing dumbbell flyes",
+      "imageUrl": "https://images.unsplash.com/photo-1649511102513-86b0de266549?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxkdW1iYmVsbCUyMGZseXxlbnwwfHx8fDE3NzEyOTk1OTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dumbbell fly"
+    },
+    {
+      "id": "chest_5",
+      "description": "Person doing cable crossover",
+      "imageUrl": "https://images.unsplash.com/photo-1739289043290-41606c84abc2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjYWJsZSUyMGNyb3Nzb3ZlcnxlbnwwfHx8fDE3NzEyOTk1OTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cable crossover"
+    },
+    {
+      "id": "back_1",
+      "description": "Person doing pull-ups",
+      "imageUrl": "https://images.unsplash.com/photo-1605296867424-35fc25c9212a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwdWxsJTIwdXB8ZW58MHx8fHwxNzcxMjgyMjgxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pull up"
+    },
+    {
+      "id": "back_2",
+      "description": "Person doing bent-over rows",
+      "imageUrl": "https://picsum.photos/seed/back2/600/400",
+      "imageHint": "barbell row"
+    },
+    {
+      "id": "back_3",
+      "description": "Person doing lat pulldowns",
+      "imageUrl": "https://images.unsplash.com/photo-1534872850130-5355701fcc89?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxsYXQlMjBwdWxsZG93bnxlbnwwfHx8fDE3NzEyNTcwMDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "lat pulldown"
+    },
+    {
+      "id": "back_4",
+      "description": "Person doing T-bar row",
+      "imageUrl": "https://picsum.photos/seed/back4/600/400",
+      "imageHint": "t-bar row"
+    },
+    {
+      "id": "back_5",
+      "description": "Person doing seated cable rows",
+      "imageUrl": "https://images.unsplash.com/photo-1663052722442-ab9b1553933a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjYWJsZSUyMHJvd3xlbnwwfHx8fDE3NzEyOTk1OTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cable row"
+    },
+    {
+      "id": "legs_1",
+      "description": "Person doing squats",
+      "imageUrl": "https://images.unsplash.com/photo-1545612036-2872840642dc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxiYXJiZWxsJTIwc3F1YXR8ZW58MHx8fHwxNzcxMjgyMjgxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "barbell squat"
+    },
+    {
+      "id": "legs_2",
+      "description": "Person doing lunges",
+      "imageUrl": "https://images.unsplash.com/photo-1715111641716-e52694b3e3c1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkdW1iYmVsbCUyMGx1bmdlfGVufDB8fHx8MTc3MTI5OTU5M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dumbbell lunge"
+    },
+    {
+      "id": "legs_3",
+      "description": "Person doing leg press",
+      "imageUrl": "https://images.unsplash.com/photo-1758271613743-748b409c196b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxsZWclMjBwcmVzc3xlbnwwfHx8fDE3NzEyNTcwMDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "leg press"
+    },
+    {
+      "id": "legs_4",
+      "description": "Person doing Romanian deadlifts",
+      "imageUrl": "https://images.unsplash.com/photo-1658200686823-26476c73af60?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxyb21hbmlhbiUyMGRlYWRsaWZ0fGVufDB8fHx8MTc3MTIxNjU2MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "romanian deadlift"
+    },
+    {
+      "id": "legs_5",
+      "description": "Person doing calf raises",
+      "imageUrl": "https://images.unsplash.com/photo-1652377691026-644af299a2c3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjYWxmJTIwcmFpc2V8ZW58MHx8fHwxNzcxMjk5NTkzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "calf raise"
+    },
+    {
+      "id": "shoulders_1",
+      "description": "Person doing overhead press",
+      "imageUrl": "https://images.unsplash.com/photo-1742837610745-6aff0cdac3cd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxvdmVyaGVhZCUyMHByZXNzfGVufDB8fHx8MTc3MTI1NzAwNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "overhead press"
+    },
+    {
+      "id": "shoulders_2",
+      "description": "Person doing lateral raises",
+      "imageUrl": "https://images.unsplash.com/photo-1715531785980-ce9b3bf1c38d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxsYXRlcmFsJTIwcmFpc2V8ZW58MHx8fHwxNzcxMjk5NTkzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "lateral raise"
+    },
+    {
+      "id": "shoulders_3",
+      "description": "Person doing face pulls",
+      "imageUrl": "https://images.unsplash.com/flagged/photo-1571501166845-f3722a688ea2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmYWNlJTIwcHVsbHxlbnwwfHx8fDE3NzEyOTk1OTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "face pull"
+    },
+    {
+      "id": "shoulders_4",
+      "description": "Person doing front raises",
+      "imageUrl": "https://images.unsplash.com/photo-1766642810359-666e59006f92?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZnJvbnQlMjByYWlzZXxlbnwwfHx8fDE3NzEyOTk1OTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "front raise"
+    },
+    {
+      "id": "shoulders_5",
+      "description": "Person doing shrugs",
+      "imageUrl": "https://picsum.photos/seed/shoulders5/600/400",
+      "imageHint": "dumbbell shrug"
+    },
+    {
+      "id": "arms_1",
+      "description": "Person doing bicep curls",
+      "imageUrl": "https://images.unsplash.com/photo-1762744962625-2bbc69c13cca?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxiaWNlcCUyMGN1cmx8ZW58MHx8fHwxNzcxMjU3MDA0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bicep curl"
+    },
+    {
+      "id": "arms_2",
+      "description": "Person doing tricep dips",
+      "imageUrl": "https://images.unsplash.com/photo-1708482333384-1423b44659d2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0cmljZXAlMjBkaXB8ZW58MHx8fHwxNzcxMjk5NTkzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tricep dip"
+    },
+    {
+      "id": "arms_3",
+      "description": "Person doing hammer curls",
+      "imageUrl": "https://images.unsplash.com/photo-1671554437037-c5622c1a6496?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxoYW1tZXIlMjBjdXJsfGVufDB8fHx8MTc3MTIxNjU2MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hammer curl"
+    },
+    {
+      "id": "arms_4",
+      "description": "Person doing tricep pushdowns",
+      "imageUrl": "https://picsum.photos/seed/arms4/600/400",
+      "imageHint": "tricep pushdown"
+    },
+    {
+      "id": "arms_5",
+      "description": "Person doing preacher curls",
+      "imageUrl": "https://images.unsplash.com/photo-1703098515408-2b317412afbb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwcmVhY2hlciUyMGN1cmx8ZW58MHx8fHwxNzcxMjk5NTkzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "preacher curl"
+    }
+  ]
 }
