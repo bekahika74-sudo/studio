@@ -37,7 +37,7 @@ function ExerciseCard({
 }: {
   exercise: Exercise;
   progress: Progress[string];
-  onProgressChange: (data: Progress[string]) => void;
+  onProgressChange: (exerciseId: string, data: Partial<Progress[string]>) => void;
 }) {
   const [localNotes, setLocalNotes] = React.useState(progress?.notes || '');
   const debounceTimeout = React.useRef<NodeJS.Timeout | null>(null);
@@ -46,9 +46,9 @@ function ExerciseCard({
     setLocalNotes(progress?.notes || '');
   }, [progress?.notes]);
 
-  const handleCompletedChange = (checked: boolean | 'indeterminate') => {
-    onProgressChange({ notes: localNotes, completed: checked === true });
-  };
+  const handleCompletedChange = React.useCallback((checked: boolean | 'indeterminate') => {
+    onProgressChange(exercise.id, { completed: checked === true });
+  }, [onProgressChange, exercise.id]);
 
   const handleNotesChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const newNotes = e.target.value;
@@ -59,8 +59,7 @@ function ExerciseCard({
     }
 
     debounceTimeout.current = setTimeout(() => {
-      onProgressChange({
-        completed: progress?.completed || false,
+      onProgressChange(exercise.id, {
         notes: newNotes,
       });
     }, 500);
@@ -118,12 +117,15 @@ export function ExerciseList() {
     {}
   );
 
-  const handleProgressChange = (exerciseId: string, data: Progress[string]) => {
-    setProgress({
-      ...progress,
-      [exerciseId]: data,
+  const handleProgressChange = React.useCallback((exerciseId: string, data: Partial<Progress[string]>) => {
+    setProgress(currentProgress => {
+        const existingProgress = currentProgress[exerciseId] || { completed: false, notes: '' };
+        return {
+            ...currentProgress,
+            [exerciseId]: { ...existingProgress, ...data },
+        };
     });
-  };
+  }, [setProgress]);
 
   return (
     <Accordion
@@ -145,9 +147,7 @@ export function ExerciseList() {
                   progress={
                     progress[exercise.id] || { completed: false, notes: '' }
                   }
-                  onProgressChange={(data) =>
-                    handleProgressChange(exercise.id, data)
-                  }
+                  onProgressChange={handleProgressChange}
                 />
               ))}
             </div>
