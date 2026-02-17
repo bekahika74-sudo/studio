@@ -2,19 +2,21 @@
 "use client";
 
 import { useState } from 'react';
-import { Loader2, Sparkles } from 'lucide-react';
+import { Loader2, Sparkles, Send, Bot } from 'lucide-react';
 import { getAITrainerAdvice } from '@/ai/flows/ai-trainer-advice-flow';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { Label } from './ui/label';
 import { Card, CardContent } from './ui/card';
+import { useI18n } from '@/lib/i18n';
 
 export function AITrainer() {
   const [question, setQuestion] = useState('');
   const [advice, setAdvice] = useState('');
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
+  const { t } = useI18n();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -34,9 +36,8 @@ export function AITrainer() {
       console.error('AI Trainer Error:', error);
       toast({
         variant: 'destructive',
-        title: 'Oh no! Something went wrong.',
-        description:
-          "Couldn't get advice from the AI trainer. Please check your API key and try again.",
+        title: t('aiTrainer.errorTitle'),
+        description: t('aiTrainer.errorDescription'),
       });
     } finally {
       setLoading(false);
@@ -49,49 +50,48 @@ export function AITrainer() {
 
   return (
     <div className="w-full max-w-3xl mx-auto space-y-8">
-      <div className="text-center">
-        <h2 className="text-3xl font-bold tracking-tight">Ask Your Trainer</h2>
+      <div className="text-center space-y-4">
+        <Bot className="mx-auto h-12 w-12 text-primary" />
+        <h2 className="text-3xl font-bold tracking-tight">{t('aiTrainer.title')}</h2>
         <p className="mt-2 text-muted-foreground">
-          Get beginner-friendly fitness advice powered by AI.
+          {t('aiTrainer.description')}
         </p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
+         <div className="flex flex-wrap gap-2 justify-center">
+            <Button variant="outline" size="sm" onClick={() => handleSampleQuestion(t('aiTrainer.sampleQuestion1'))} disabled={loading}>{t('aiTrainer.sampleQuestion1')}</Button>
+            <Button variant="outline" size="sm" onClick={() => handleSampleQuestion(t('aiTrainer.sampleQuestion2'))} disabled={loading}>{t('aiTrainer.sampleQuestion2')}</Button>
+            <Button variant="outline" size="sm" onClick={() => handleSampleQuestion(t('aiTrainer.sampleQuestion3'))} disabled={loading}>{t('aiTrainer.sampleQuestion3')}</Button>
+        </div>
+
         <div className="grid w-full items-center gap-1.5">
-          <Label htmlFor="question">Your Question</Label>
-          <Textarea
-            id="question"
-            placeholder="e.g., How can I improve my squat form?"
-            value={question}
-            onChange={(e) => setQuestion(e.target.value)}
-            disabled={loading}
-            rows={4}
-            className="text-base"
-          />
+          <Label htmlFor="question" className="sr-only">{t('aiTrainer.inputLabel')}</Label>
+            <div className="relative">
+              <Textarea
+                id="question"
+                placeholder={t('aiTrainer.inputPlaceholder')}
+                value={question}
+                onChange={(e) => setQuestion(e.target.value)}
+                disabled={loading}
+                rows={4}
+                className="text-base pr-14"
+              />
+              <Button
+                type="submit"
+                disabled={loading || !question.trim()}
+                className="absolute bottom-2.5 right-2.5 rtl:left-2.5 rtl:right-auto"
+                size="icon"
+              >
+                {loading ? (
+                  <Loader2 className="h-5 w-5 animate-spin" />
+                ) : (
+                  <Send className="h-5 w-5" />
+                )}
+                <span className="sr-only">Send</span>
+              </Button>
+            </div>
         </div>
-         <div className="flex flex-wrap gap-2">
-            <Button variant="outline" size="sm" onClick={() => handleSampleQuestion('What are good beginner exercises for back?')} disabled={loading}>Beginner back exercises</Button>
-            <Button variant="outline" size="sm" onClick={() => handleSampleQuestion('How do I warm up properly before a workout?')} disabled={loading}>Proper warm-up</Button>
-            <Button variant="outline" size="sm" onClick={() => handleSampleQuestion('Should I do cardio before or after weights?')} disabled={loading}>Cardio or weights first?</Button>
-        </div>
-        <Button
-          type="submit"
-          disabled={loading || !question.trim()}
-          className="w-full"
-          size="lg"
-        >
-          {loading ? (
-            <>
-              <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-              Getting Advice...
-            </>
-          ) : (
-             <>
-              <Sparkles className="mr-2 h-5 w-5" />
-              Ask Your Trainer
-             </>
-          )}
-        </Button>
       </form>
 
       {loading && (

@@ -16,7 +16,8 @@ MuscleMentor is a comprehensive, AI-powered personal gym trainer application des
     - Stats on total completed exercises.
     - A weekly progress chart showing workout frequency.
     - A breakdown of completed exercises by muscle group.
-- **Local Data Storage**: All user data (progress, custom workouts, bookmarks) is saved in the browser's `localStorage`, making the app fast and offline-friendly. No database or backend required.
+- **Internationalization (i18n)**: Supports multiple languages (English, Spanish, German, Portuguese, Arabic) with RTL support.
+- **Local Data Storage**: All user data (progress, custom workouts, bookmarks, language preference) is saved in the browser's `localStorage`, making the app fast and offline-friendly. No database or backend required.
 - **Theming**: Switch between beautiful dark and light modes.
 - **Responsive Design**: Looks and works great on both mobile devices and desktops.
 
@@ -65,10 +66,7 @@ This app was built to be easily customized and resold. Here's how to make it you
 
 ### Change App Name & Logo
 
-1.  **App Name**: Search for "MuscleMentor" throughout the project and replace it with your app's name. Key files to check are:
-    - `src/app/layout.tsx` (for the page title metadata)
-    - This `README.md` file.
-
+1.  **App Name**: Change the `appName` value in the translation files located in `src/lib/locales/`. You should update this in all language files (e.g., `en.json`, `es.json`, etc.).
 2.  **Logo**: The logo in the header is a `Dumbbell` icon from the `lucide-react` library. You can change it in `src/app/page.tsx`.
     - Find a new icon from [lucide.dev](https://lucide.dev/).
     - Replace `<Dumbbell ... />` with your chosen icon component.
@@ -89,14 +87,37 @@ The app's color scheme is controlled by CSS variables in `src/app/globals.css`.
 
 ### Add or Edit Exercises
 
-The built-in exercise library is located in `src/lib/data.ts`.
+The built-in exercise library is internationalized and managed across two locations:
 
-- **To edit an exercise**: Find the exercise in the `muscleGroups` array and change its `name`, `description`, or `reps`.
-- **To add a new exercise**: Add a new exercise object to the `exercises` array of the desired muscle group. Make sure to give it a unique `id`.
-- **To change exercise images**:
-    1. The images are managed in `src/lib/placeholder-images.json`.
-    2. Add a new entry with a unique `id` that matches your new exercise `id`.
-    3. Update the `imageUrl` to a new placeholder from `https://picsum.photos` or a direct link to your own hosted image.
-    4. The `imageHint` is used for accessibility and AI tooling; provide one or two relevant keywords.
+1.  **`src/lib/data.ts`**: This file defines the structure of the muscle groups and the `id` for each exercise.
+    - To add a new exercise, add a new object with a unique `id` to the `exercises` array of the desired muscle group.
+2.  **`src/lib/locales/*.json`**: These files contain the actual text (name, description, reps) for each exercise.
+    - After adding a new exercise `id` in `data.ts`, you must add corresponding translation keys to each language file (e.g., `en.json`, `es.json`). For an exercise with `id: 'chest_6'`, you would add:
+      ```json
+      "exercises": {
+        ...
+        "chest_6_name": "New Chest Exercise",
+        "chest_6_desc": "Description for the new exercise.",
+        "chest_6_reps": "4 sets of 8 reps"
+      }
+      ```
+
+### Add or Edit Languages
+
+The app is set up for easy internationalization.
+
+1.  **Create a new locale file**: In `src/lib/locales/`, create a new JSON file for your language (e.g., `fr.json`). Copy the contents of `en.json` and translate the values.
+2.  **Register the new language**: Open `src/lib/i18n.tsx` and add your new language to the `locales` object and the `localeDetails` array.
+    ```ts
+    // src/lib/i18n.tsx
+    import fr from './locales/fr.json'; // 1. Import the new file
+
+    export const locales = { en, ar, pt, de, es, fr }; // 2. Add to locales object
+    export const localeDetails = [
+        // ... existing languages
+        { id: 'fr', name: 'Français' }, // 3. Add details for the dropdown
+    ];
+    ```
+The language will now be available in the Settings menu.
 
 The app is now ready for you to customize, package, and sell!

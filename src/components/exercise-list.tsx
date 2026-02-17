@@ -3,7 +3,7 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { muscleGroups, type Exercise } from '@/lib/data';
+import { muscleGroups, type Exercise as ExerciseData } from '@/lib/data';
 import useLocalStorage from '@/hooks/use-local-storage';
 import {
   Accordion,
@@ -26,6 +26,7 @@ import { Separator } from './ui/separator';
 import { Button } from './ui/button';
 import { Bookmark } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useI18n } from '@/lib/i18n';
 
 export type Progress = {
   [key: string]: {
@@ -36,6 +37,12 @@ export type Progress = {
 };
 
 export type Bookmarked = string[];
+
+type Exercise = ExerciseData & {
+    name: string;
+    description: string;
+    reps: string;
+}
 
 function ExerciseCard({
   exercise,
@@ -52,6 +59,7 @@ function ExerciseCard({
 }) {
   const [localNotes, setLocalNotes] = React.useState(progress?.notes || '');
   const debounceTimeout = React.useRef<NodeJS.Timeout | null>(null);
+  const { t } = useI18n();
 
   React.useEffect(() => {
     setLocalNotes(progress?.notes || '');
@@ -101,7 +109,7 @@ function ExerciseCard({
         <Button
           variant="ghost"
           size="icon"
-          className="absolute top-4 right-4"
+          className="absolute top-4 right-4 rtl:right-auto rtl:left-4"
           onClick={() => onBookmark(exercise.id)}
         >
           <Bookmark className={cn('h-6 w-6', isBookmarked ? 'fill-primary text-primary' : 'text-muted-foreground')} />
@@ -112,7 +120,7 @@ function ExerciseCard({
       </CardContent>
       <Separator />
       <CardFooter className="flex flex-col items-start gap-4 p-6">
-        <div className="flex items-center space-x-2">
+        <div className="flex items-center space-x-2 rtl:space-x-reverse">
           <Checkbox
             id={`completed-${exercise.id}`}
             checked={progress?.completed || false}
@@ -122,13 +130,13 @@ function ExerciseCard({
             htmlFor={`completed-${exercise.id}`}
             className="text-sm font-medium leading-none"
           >
-            Mark as Completed
+            {t('exerciseList.markAsCompleted')}
           </Label>
         </div>
         <div className="grid w-full gap-1.5">
-          <Label htmlFor={`notes-${exercise.id}`}>Your Notes</Label>
+          <Label htmlFor={`notes-${exercise.id}`}>{t('exerciseList.yourNotes')}</Label>
           <Textarea
-            placeholder="e.g., Felt a good stretch, increase weight next time."
+            placeholder={t('exerciseList.notesPlaceholder')}
             id={`notes-${exercise.id}`}
             value={localNotes}
             onChange={handleNotesChange}
@@ -143,6 +151,7 @@ export function ExerciseList() {
   const [progress, setProgress] = useLocalStorage<Progress>('workout-progress', {});
   const [bookmarked, setBookmarked] = useLocalStorage<Bookmarked>('bookmarked-exercises', []);
   const [activeTab, setActiveTab] = React.useState('all');
+  const { t } = useI18n();
 
   const handleProgressChange = React.useCallback((exerciseId: string, data: Partial<Progress[string]>) => {
     setProgress(currentProgress => {
@@ -164,22 +173,37 @@ export function ExerciseList() {
     });
   }, [setBookmarked]);
   
-  const allExercises = React.useMemo(() => muscleGroups.flatMap(g => g.exercises), []);
+  const allExercises: Exercise[] = React.useMemo(() => muscleGroups.flatMap(g => g.exercises.map(ex => ({
+      ...ex,
+      name: t(`exercises.${ex.id}_name`),
+      description: t(`exercises.${ex.id}_desc`),
+      reps: t(`exercises.${ex.id}_reps`),
+  }))), [t]);
+  
   const bookmarkedExercises = React.useMemo(() => allExercises.filter(ex => bookmarked.includes(ex.id)), [allExercises, bookmarked]);
 
   const renderExercises = (exercises: Exercise[]) => {
       const exercisesByGroup = exercises.reduce((acc, exercise) => {
           const group = muscleGroups.find(g => g.exercises.some(e => e.id === exercise.id));
           if(group) {
-              if(!acc[group.name]) {
-                  acc[group.name] = [];
+              const groupName = t(`exercises.${group.name}`);
+              if(!acc[groupName]) {
+                  acc[groupName] = [];
               }
-              acc[group.name].push(exercise);
+              acc[groupName].push(exercise);
           }
           return acc;
       }, {} as Record<string, Exercise[]>);
       
-      return Object.entries(exercisesByGroup).map(([groupName, groupExercises]) => (
+      const defaultActive = Object.keys(exercisesByGroup);
+      
+      return (
+        <Accordion
+          type="multiple"
+          defaultValue={defaultActive}
+          className="w-full"
+        >
+        {Object.entries(exercisesByGroup).map(([groupName, groupExercises]) => (
            <AccordionItem value={groupName} key={groupName}>
               <AccordionTrigger className="text-xl font-semibold">
                 {groupName}
@@ -199,25 +223,21 @@ export function ExerciseList() {
                 </div>
               </AccordionContent>
             </AccordionItem>
-      ))
+        ))}
+        </Accordion>
+      );
   }
 
 
   return (
     <div className="w-full">
         <div className="flex border-b mb-4">
-            <button onClick={() => setActiveTab('all')} className={cn("py-2 px-4 text-sm font-medium", activeTab === 'all' ? 'border-b-2 border-primary text-primary' : 'text-muted-foreground')}>All Exercises</button>
-            <button onClick={() => setActiveTab('bookmarked')} className={cn("py-2 px-4 text-sm font-medium", activeTab === 'bookmarked' ? 'border-b-2 border-primary text-primary' : 'text-muted-foreground')}>Bookmarked ({bookmarked.length})</button>
+            <button onClick={() => setActiveTab('all')} className={cn("py-2 px-4 text-sm font-medium", activeTab === 'all' ? 'border-b-2 border-primary text-primary' : 'text-muted-foreground')}>{t('exerciseList.allExercises')}</button>
+            <button onClick={() => setActiveTab('bookmarked')} className={cn("py-2 px-4 text-sm font-medium", activeTab === 'bookmarked' ? 'border-b-2 border-primary text-primary' : 'text-muted-foreground')}>{t('exerciseList.bookmarked', { count: bookmarked.length })}</button>
         </div>
-
-        <Accordion
-          type="multiple"
-          defaultValue={muscleGroups.map(g => g.name)}
-          className="w-full"
-        >
-          {activeTab === 'all' && renderExercises(allExercises)}
-          {activeTab === 'bookmarked' && (bookmarkedExercises.length > 0 ? renderExercises(bookmarkedExercises) : <p className="text-center text-muted-foreground py-8">You have no bookmarked exercises yet.</p>)}
-        </Accordion>
+        
+        {activeTab === 'all' && renderExercises(allExercises)}
+        {activeTab === 'bookmarked' && (bookmarkedExercises.length > 0 ? renderExercises(bookmarkedExercises) : <p className="text-center text-muted-foreground py-8">{t('exerciseList.noBookmarks')}</p>)}
     </div>
   );
 }

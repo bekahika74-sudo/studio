@@ -9,11 +9,14 @@ import { AITrainer } from '@/components/ai-trainer';
 import { UserWorkouts } from '@/components/user-workouts';
 import { Dashboard } from '@/components/dashboard';
 import { BottomNavigation } from '@/components/bottom-navigation';
+import { useI18n } from '@/lib/i18n';
+import { Settings } from '@/components/settings';
 
 type Section = 'trainer' | 'exercises' | 'workouts' | 'dashboard';
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState<Section>('exercises');
+  const { t } = useI18n();
 
   const renderSection = () => {
     switch (activeSection) {
@@ -33,15 +36,15 @@ export default function Home() {
   const getHeaderTitle = () => {
     switch (activeSection) {
       case 'trainer':
-        return 'AI Trainer';
+        return t('header.trainer');
       case 'exercises':
-        return 'Exercise Library';
+        return t('header.exercises');
       case 'workouts':
-        return 'My Workouts';
+        return t('header.workouts');
       case 'dashboard':
-        return 'Progress Dashboard';
+        return t('header.dashboard');
       default:
-        return 'MuscleMentor';
+        return t('appName');
     }
   };
 
@@ -55,6 +58,7 @@ export default function Home() {
           </div>
           <div className="flex flex-1 items-center justify-end space-x-2">
             <ThemeToggle />
+            <Settings />
           </div>
         </div>
       </header>

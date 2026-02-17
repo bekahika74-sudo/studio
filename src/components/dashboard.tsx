@@ -9,11 +9,23 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContaine
 import { muscleGroups } from '@/lib/data';
 import { type Progress as WorkoutProgress } from './exercise-list';
 import { format, subDays } from 'date-fns';
+import { enUS, arSA, ptBR, de, es } from 'date-fns/locale';
+import { useI18n } from '@/lib/i18n';
 
 const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884d8'];
 
 export function Dashboard() {
   const [progress] = useLocalStorage<WorkoutProgress>('workout-progress', {});
+  const { t, locale: i18nLocale } = useI18n();
+
+  const dateLocale = useMemo(() => ({
+    en: enUS,
+    ar: arSA,
+    pt: ptBR,
+    de: de,
+    es: es,
+  })[i18nLocale] || enUS, [i18nLocale]);
+
 
   const stats = useMemo(() => {
     const allExercises = muscleGroups.flatMap(g => g.exercises);
@@ -25,13 +37,13 @@ export function Dashboard() {
     const completedByMuscle = muscleGroups.map(group => {
       const groupExerciseIds = group.exercises.map(ex => ex.id);
       const completedInGroup = completedExercises.filter(([id]) => groupExerciseIds.includes(id)).length;
-      return { name: group.name, completed: completedInGroup };
+      return { name: t(`exercises.${group.name}`), completed: completedInGroup };
     });
 
     const weeklyData = Array(7).fill(0).map((_, i) => {
         const day = subDays(new Date(), 6 - i);
         return {
-            name: format(day, 'EEE'),
+            name: format(day, 'EEE', { locale: dateLocale }),
             date: day,
             completed: 0
         };
@@ -55,34 +67,34 @@ export function Dashboard() {
       completedByMuscle,
       weeklyData,
     };
-  }, [progress]);
+  }, [progress, t, dateLocale]);
 
   return (
     <div className="w-full space-y-8">
        <div>
-          <h2 className="text-3xl font-bold tracking-tight">Your Progress</h2>
+          <h2 className="text-3xl font-bold tracking-tight">{t('dashboard.title')}</h2>
           <p className="mt-1 text-muted-foreground">
-            A summary of your workout history and achievements.
+            {t('dashboard.description')}
           </p>
         </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <Card>
           <CardHeader>
-            <CardTitle>Total Completed</CardTitle>
+            <CardTitle>{t('dashboard.totalCompleted')}</CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-4xl font-bold">{stats.totalCompleted}</p>
-            <p className="text-sm text-muted-foreground">out of {stats.totalExercises} exercises</p>
+            <p className="text-sm text-muted-foreground">{t('dashboard.totalCompletedSubtitle', { total: stats.totalExercises })}</p>
           </CardContent>
         </Card>
         <Card className="lg:col-span-2">
             <CardHeader>
-                <CardTitle>Overall Progress</CardTitle>
+                <CardTitle>{t('dashboard.overallProgress')}</CardTitle>
             </CardHeader>
             <CardContent>
                 <Progress value={stats.completionPercentage} className="h-4" />
-                <p className="text-sm text-muted-foreground mt-2">{stats.completionPercentage.toFixed(1)}% of all exercises completed</p>
+                <p className="text-sm text-muted-foreground mt-2">{t('dashboard.overallProgressSubtitle', { percentage: stats.completionPercentage.toFixed(1) })}</p>
             </CardContent>
         </Card>
       </div>
@@ -90,7 +102,7 @@ export function Dashboard() {
       <div className="grid gap-4 md:grid-cols-1 lg:grid-cols-5">
         <Card className="lg:col-span-3">
             <CardHeader>
-                <CardTitle>Workouts This Week</CardTitle>
+                <CardTitle>{t('dashboard.workoutsThisWeek')}</CardTitle>
             </CardHeader>
             <CardContent className="h-[300px]">
                 <ResponsiveContainer width="100%" height="100%">
@@ -99,14 +111,14 @@ export function Dashboard() {
                         <XAxis dataKey="name" />
                         <YAxis allowDecimals={false} />
                         <Tooltip contentStyle={{ backgroundColor: 'hsl(var(--background))' }}/>
-                        <Bar dataKey="completed" fill="hsl(var(--primary))" name="Exercises" />
+                        <Bar dataKey="completed" fill="hsl(var(--primary))" name={t('dashboard.chartExercises')} />
                     </BarChart>
                 </ResponsiveContainer>
             </CardContent>
         </Card>
         <Card className="lg:col-span-2">
             <CardHeader>
-                <CardTitle>Muscle Group Focus</CardTitle>
+                <CardTitle>{t('dashboard.muscleGroupFocus')}</CardTitle>
             </CardHeader>
             <CardContent className="h-[300px]">
                  <ResponsiveContainer width="100%" height="100%">

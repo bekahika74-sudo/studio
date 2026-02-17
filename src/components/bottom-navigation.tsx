@@ -3,6 +3,7 @@
 
 import { BarChart2, Dumbbell, ListChecks, Sparkles } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useI18n } from '@/lib/i18n';
 
 type Section = 'trainer' | 'exercises' | 'workouts' | 'dashboard';
 
@@ -11,14 +12,16 @@ interface BottomNavigationProps {
   onSectionChange: (section: Section) => void;
 }
 
-const navItems = [
-  { id: 'exercises', label: 'Exercises', icon: Dumbbell },
-  { id: 'workouts', label: 'Workouts', icon: ListChecks },
-  { id: 'trainer', label: 'AI Trainer', icon: Sparkles },
-  { id: 'dashboard', label: 'Progress', icon: BarChart2 },
-];
-
 export function BottomNavigation({ activeSection, onSectionChange }: BottomNavigationProps) {
+  const { t } = useI18n();
+
+  const navItems = [
+    { id: 'exercises', label: t('nav.exercises'), icon: Dumbbell },
+    { id: 'workouts', label: t('nav.workouts'), icon: ListChecks },
+    { id: 'trainer', label: t('nav.trainer'), icon: Sparkles },
+    { id: 'dashboard', label: t('nav.progress'), icon: BarChart2 },
+  ];
+
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-20 border-t bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-around">

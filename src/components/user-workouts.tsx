@@ -26,6 +26,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
+import { useI18n } from '@/lib/i18n';
 
 type CustomExercise = {
   id: string;
@@ -35,6 +36,7 @@ type CustomExercise = {
 };
 
 function CustomExerciseForm({ onSave, exercise }: { onSave: (exercise: Omit<CustomExercise, 'id'>) => void; exercise?: CustomExercise | null }) {
+    const { t } = useI18n();
     const [name, setName] = useState(exercise?.name || '');
     const [reps, setReps] = useState(exercise?.reps || '');
     const [notes, setNotes] = useState(exercise?.notes || '');
@@ -48,20 +50,20 @@ function CustomExerciseForm({ onSave, exercise }: { onSave: (exercise: Omit<Cust
     return (
         <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
-                <Label htmlFor="name">Exercise Name</Label>
-                <Input id="name" value={name} onChange={e => setName(e.target.value)} placeholder="e.g., Barbell Curls" required />
+                <Label htmlFor="name">{t('userWorkouts.form.nameLabel')}</Label>
+                <Input id="name" value={name} onChange={e => setName(e.target.value)} placeholder={t('userWorkouts.form.namePlaceholder')} required />
             </div>
             <div className="space-y-2">
-                <Label htmlFor="reps">Sets / Reps</Label>
-                <Input id="reps" value={reps} onChange={e => setReps(e.target.value)} placeholder="e.g., 3 sets of 12 reps" />
+                <Label htmlFor="reps">{t('userWorkouts.form.repsLabel')}</Label>
+                <Input id="reps" value={reps} onChange={e => setReps(e.target.value)} placeholder={t('userWorkouts.form.repsPlaceholder')} />
             </div>
             <div className="space-y-2">
-                <Label htmlFor="notes">Notes</Label>
-                <Textarea id="notes" value={notes} onChange={e => setNotes(e.target.value)} placeholder="e.g., Focus on slow, controlled movement" />
+                <Label htmlFor="notes">{t('userWorkouts.form.notesLabel')}</Label>
+                <Textarea id="notes" value={notes} onChange={e => setNotes(e.target.value)} placeholder={t('userWorkouts.form.notesPlaceholder')} />
             </div>
             <DialogFooter>
                 <DialogClose asChild>
-                    <Button type="submit">Save Workout</Button>
+                    <Button type="submit">{t('userWorkouts.form.save')}</Button>
                 </DialogClose>
             </DialogFooter>
         </form>
@@ -72,6 +74,7 @@ export function UserWorkouts() {
   const [workouts, setWorkouts] = useLocalStorage<CustomExercise[]>('user-workouts', []);
   const [editingWorkout, setEditingWorkout] = useState<CustomExercise | null>(null);
   const [isFormOpen, setIsFormOpen] = useState(false);
+  const { t } = useI18n();
   
   const simpleId = () => `id_${Date.now()}_${Math.random()}`;
 
@@ -112,23 +115,23 @@ export function UserWorkouts() {
     <div className="w-full max-w-4xl mx-auto">
       <div className="flex justify-between items-center mb-6">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">My Workouts</h2>
+          <h2 className="text-3xl font-bold tracking-tight">{t('userWorkouts.title')}</h2>
           <p className="mt-1 text-muted-foreground">
-            Create and manage your custom exercises and workout routines.
+            {t('userWorkouts.description')}
           </p>
         </div>
         <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
             <DialogTrigger asChild>
                 <Button onClick={openNewDialog}>
                   <PlusCircle className="mr-2 h-4 w-4" />
-                  Add Workout
+                  {t('userWorkouts.addWorkout')}
                 </Button>
             </DialogTrigger>
             <DialogContent>
                 <DialogHeader>
-                    <DialogTitle>{editingWorkout ? 'Edit Workout' : 'Add a New Workout'}</DialogTitle>
+                    <DialogTitle>{editingWorkout ? t('userWorkouts.editWorkout') : t('userWorkouts.addNewWorkout')}</DialogTitle>
                     <DialogDescription>
-                        {editingWorkout ? 'Update the details for your custom exercise.' : 'Add a new exercise to your personal list.'}
+                        {editingWorkout ? t('userWorkouts.editDescription') : t('userWorkouts.addDescription')}
                     </DialogDescription>
                 </DialogHeader>
                 <CustomExerciseForm onSave={onSave} exercise={editingWorkout} />
@@ -162,8 +165,8 @@ export function UserWorkouts() {
         </div>
       ) : (
         <div className="text-center py-16 border-2 border-dashed rounded-lg">
-            <h3 className="text-lg font-semibold">No custom workouts yet</h3>
-            <p className="text-sm text-muted-foreground mt-1">Click "Add Workout" to create your first one.</p>
+            <h3 className="text-lg font-semibold">{t('userWorkouts.noWorkoutsTitle')}</h3>
+            <p className="text-sm text-muted-foreground mt-1">{t('userWorkouts.noWorkoutsDescription')}</p>
         </div>
       )}
     </div>
