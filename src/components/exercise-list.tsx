@@ -27,6 +27,7 @@ import { Button } from './ui/button';
 import { Bookmark } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useI18n } from '@/lib/i18n';
+import { useSound } from '@/hooks/use-sound';
 
 export type Progress = {
   [key: string]: {
@@ -60,14 +61,18 @@ function ExerciseCard({
   const [localNotes, setLocalNotes] = React.useState(progress?.notes || '');
   const debounceTimeout = React.useRef<NodeJS.Timeout | null>(null);
   const { t } = useI18n();
+  const playSuccessSound = useSound('/success.mp3', 0.7);
 
   React.useEffect(() => {
     setLocalNotes(progress?.notes || '');
   }, [progress?.notes]);
 
   const handleCompletedChange = React.useCallback((checked: boolean | 'indeterminate') => {
+    if (checked) {
+        playSuccessSound();
+    }
     onProgressChange(exercise.id, { completed: checked === true, completedAt: checked ? Date.now() : undefined });
-  }, [onProgressChange, exercise.id]);
+  }, [onProgressChange, exercise.id, playSuccessSound]);
 
   const handleNotesChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const newNotes = e.target.value;

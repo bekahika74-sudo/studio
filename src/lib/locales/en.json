@@ -25,7 +25,8 @@
     "sampleQuestion2": "Proper warm-up",
     "sampleQuestion3": "Cardio or weights first?",
     "errorTitle": "Oh no! Something went wrong.",
-    "errorDescription": "Couldn't get advice from the AI trainer. Please check your API key and try again."
+    "errorDescription": "Couldn't get advice from the AI trainer. Please check your API key and try again.",
+    "typing": "AI is typing..."
   },
   "exerciseList": {
     "allExercises": "All Exercises",
@@ -68,7 +69,9 @@
   },
   "settings": {
     "title": "Settings",
-    "language": "Language"
+    "language": "Language",
+    "enableSounds": "Enable Sounds",
+    "enableAnimations": "Enable Animations"
   },
   "themeToggle": "Toggle theme",
   "exercises": {

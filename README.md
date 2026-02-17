@@ -4,21 +4,24 @@ MuscleMentor is a comprehensive, AI-powered personal gym trainer application des
 
 ## Features
 
-- **Bottom Navigation**: Easy-to-use navigation for a mobile-first experience.
-- **AI Trainer**: Ask any fitness-related question and get instant, beginner-friendly advice from a Gemini-powered AI.
+- **Bottom Navigation**: Easy-to-use navigation for a mobile-first experience with smooth transitions.
+- **AI Trainer**: Ask any fitness-related question and get instant, beginner-friendly advice from a Gemini-powered AI, delivered with a cool typewriter animation.
 - **Exercise Library**: A rich library of exercises sorted by muscle group (Chest, Back, Legs, Shoulders, Arms). Each exercise includes:
     - High-quality placeholder image
     - Detailed description of the correct form
     - Recommended sets and repetitions
     - Ability to bookmark favorite exercises
-- **Custom Workouts**: Users can create, edit, and delete their own custom exercises and workout routines.
-- **Progress Dashboard**: Visualize your hard work with:
+- **Custom Workouts**: Users can create, edit, and delete their own custom exercises and workout routines with fluid add/remove animations.
+- **Progress Dashboard**: Visualize your hard work with animated charts and stats:
     - Stats on total completed exercises.
     - A weekly progress chart showing workout frequency.
     - A breakdown of completed exercises by muscle group.
 - **Internationalization (i18n)**: Supports multiple languages (English, Spanish, German, Portuguese, Arabic) with RTL support.
 - **Local Data Storage**: All user data (progress, custom workouts, bookmarks, language preference) is saved in the browser's `localStorage`, making the app fast and offline-friendly. No database or backend required.
 - **Theming**: Switch between beautiful dark and light modes.
+- **Visual & Sound Effects**:
+    - Subtle button clicks and notification sounds for a better user experience.
+    - Settings to toggle animations and sounds on/off.
 - **Responsive Design**: Looks and works great on both mobile devices and desktops.
 
 ## Getting Started
@@ -119,5 +122,15 @@ The app is set up for easy internationalization.
     ];
     ```
 The language will now be available in the Settings menu.
+
+### Customizing Sounds and Animations
+
+The app includes sound and visual effects that can be toggled in the **Settings** menu. You can easily customize these.
+
+- **Animations**: Most animations are handled by the `framer-motion` library. You can find the animation variants and settings within each component (e.g., `src/app/page.tsx` for page transitions, `src/components/user-workouts.tsx` for list animations).
+- **Sound Effects**: To change the sounds, replace the corresponding files in the `public/` directory. The app looks for the following files:
+    - `public/click.mp3`: A short sound for button taps.
+    - `public/success.mp3`: A positive sound for completing an action.
+    - `public/notification.mp3`: A sound to indicate the AI has finished its response.
 
 The app is now ready for you to customize, package, and sell!

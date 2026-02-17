@@ -7,6 +7,8 @@ import { SettingsIcon } from 'lucide-react';
 import { Label } from './ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { useI18n, localeDetails, type Locale } from '@/lib/i18n';
+import { SettingsToggles } from '@/components/settings-toggles';
+import { Separator } from './ui/separator';
 
 export function Settings() {
     const { locale, setLocale, t } = useI18n();
@@ -23,7 +25,7 @@ export function Settings() {
                 <SheetHeader>
                     <SheetTitle>{t('settings.title')}</SheetTitle>
                 </SheetHeader>
-                <div className="py-4 space-y-4">
+                <div className="py-4 space-y-6">
                     <div className="space-y-2">
                         <Label htmlFor="language-select">{t('settings.language')}</Label>
                          <Select value={locale} onValueChange={(value) => setLocale(value as Locale)}>
@@ -36,6 +38,10 @@ export function Settings() {
                                 ))}
                             </SelectContent>
                         </Select>
+                    </div>
+                    <Separator />
+                    <div className="space-y-4">
+                       <SettingsToggles />
                     </div>
                 </div>
             </SheetContent>

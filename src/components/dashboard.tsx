@@ -11,12 +11,21 @@ import { type Progress as WorkoutProgress } from './exercise-list';
 import { format, subDays } from 'date-fns';
 import { enUS, arSA, ptBR, de, es } from 'date-fns/locale';
 import { useI18n } from '@/lib/i18n';
+import { motion } from 'framer-motion';
+import { useSettings } from '@/contexts/settings-context';
 
 const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884d8'];
 
 export function Dashboard() {
   const [progress] = useLocalStorage<WorkoutProgress>('workout-progress', {});
   const { t, locale: i18nLocale } = useI18n();
+  const { animationsEnabled } = useSettings();
+
+  const cardAnimationProps = (delay: number) => animationsEnabled ? {
+      initial: { opacity: 0, y: 20 },
+      animate: { opacity: 1, y: 0 },
+      transition: { delay: delay * 0.1, type: 'spring', stiffness: 120 }
+  } : {};
 
   const dateLocale = useMemo(() => ({
     en: enUS,
@@ -79,28 +88,33 @@ export function Dashboard() {
         </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        <Card>
-          <CardHeader>
-            <CardTitle>{t('dashboard.totalCompleted')}</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-4xl font-bold">{stats.totalCompleted}</p>
-            <p className="text-sm text-muted-foreground">{t('dashboard.totalCompletedSubtitle', { total: stats.totalExercises })}</p>
-          </CardContent>
-        </Card>
-        <Card className="lg:col-span-2">
+        <motion.div {...cardAnimationProps(0)}>
+            <Card>
             <CardHeader>
-                <CardTitle>{t('dashboard.overallProgress')}</CardTitle>
+                <CardTitle>{t('dashboard.totalCompleted')}</CardTitle>
             </CardHeader>
             <CardContent>
-                <Progress value={stats.completionPercentage} className="h-4" />
-                <p className="text-sm text-muted-foreground mt-2">{t('dashboard.overallProgressSubtitle', { percentage: stats.completionPercentage.toFixed(1) })}</p>
+                <p className="text-4xl font-bold">{stats.totalCompleted}</p>
+                <p className="text-sm text-muted-foreground">{t('dashboard.totalCompletedSubtitle', { total: stats.totalExercises })}</p>
             </CardContent>
-        </Card>
+            </Card>
+        </motion.div>
+        <motion.div {...cardAnimationProps(1)} className="lg:col-span-2">
+            <Card>
+                <CardHeader>
+                    <CardTitle>{t('dashboard.overallProgress')}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <Progress value={stats.completionPercentage} className="h-4" />
+                    <p className="text-sm text-muted-foreground mt-2">{t('dashboard.overallProgressSubtitle', { percentage: stats.completionPercentage.toFixed(1) })}</p>
+                </CardContent>
+            </Card>
+        </motion.div>
       </div>
       
       <div className="grid gap-4 md:grid-cols-1 lg:grid-cols-5">
-        <Card className="lg:col-span-3">
+        <motion.div {...cardAnimationProps(2)} className="lg:col-span-3">
+            <Card>
             <CardHeader>
                 <CardTitle>{t('dashboard.workoutsThisWeek')}</CardTitle>
             </CardHeader>
@@ -115,8 +129,10 @@ export function Dashboard() {
                     </BarChart>
                 </ResponsiveContainer>
             </CardContent>
-        </Card>
-        <Card className="lg:col-span-2">
+            </Card>
+        </motion.div>
+        <motion.div {...cardAnimationProps(3)} className="lg:col-span-2">
+            <Card>
             <CardHeader>
                 <CardTitle>{t('dashboard.muscleGroupFocus')}</CardTitle>
             </CardHeader>
@@ -140,7 +156,8 @@ export function Dashboard() {
                     </PieChart>
                 </ResponsiveContainer>
             </CardContent>
-        </Card>
+            </Card>
+        </motion.div>
       </div>
 
     </div>

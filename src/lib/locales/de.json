@@ -25,7 +25,8 @@
     "sampleQuestion2": "Richtiges Aufwärmen",
     "sampleQuestion3": "Cardio vor oder nach dem Krafttraining?",
     "errorTitle": "Oh nein! Etwas ist schiefgegangen.",
-    "errorDescription": "Konnte keinen Rat vom KI-Trainer erhalten. Bitte überprüfe deinen API-Schlüssel und versuche es erneut."
+    "errorDescription": "Konnte keinen Rat vom KI-Trainer erhalten. Bitte überprüfe deinen API-Schlüssel und versuche es erneut.",
+    "typing": "KI tippt..."
   },
   "exerciseList": {
     "allExercises": "Alle Übungen",
@@ -68,7 +69,9 @@
   },
   "settings": {
     "title": "Einstellungen",
-    "language": "Sprache"
+    "language": "Sprache",
+    "enableSounds": "Sounds aktivieren",
+    "enableAnimations": "Animationen aktivieren"
   },
   "themeToggle": "Thema umschalten",
   "exercises": {

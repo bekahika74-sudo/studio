@@ -10,6 +10,11 @@ import { useToast } from '@/hooks/use-toast';
 import { Label } from './ui/label';
 import { Card, CardContent } from './ui/card';
 import { useI18n } from '@/lib/i18n';
+import { useTypewriter } from '@/hooks/use-typewriter';
+import { useSound } from '@/hooks/use-sound';
+import { motion } from 'framer-motion';
+import { useSettings } from '@/contexts/settings-context';
+
 
 export function AITrainer() {
   const [question, setQuestion] = useState('');
@@ -17,6 +22,10 @@ export function AITrainer() {
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
   const { t } = useI18n();
+  const { animationsEnabled } = useSettings();
+
+  const animatedAdvice = useTypewriter(advice, 20);
+  const playNotificationSound = useSound('/notification.mp3');
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -29,6 +38,7 @@ export function AITrainer() {
       const result = await getAITrainerAdvice({ question });
       if (result.advice) {
         setAdvice(result.advice);
+        playNotificationSound();
       } else {
         throw new Error('No advice received from the AI.');
       }
@@ -96,20 +106,23 @@ export function AITrainer() {
 
       {loading && (
         <Card>
-          <CardContent className="p-8 flex items-center justify-center">
+          <CardContent className="p-8 flex items-center justify-center gap-4">
             <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+            <p className="text-muted-foreground">{t('aiTrainer.typing')}</p>
           </CardContent>
         </Card>
       )}
 
       {advice && (
+        <motion.div initial={animationsEnabled ? { opacity: 0, y: 10 } : false} animate={{ opacity: 1, y: 0 }}>
         <Card>
           <CardContent className="p-6">
             <p className="text-base text-foreground whitespace-pre-wrap leading-relaxed">
-              {advice}
+              {animatedAdvice}
             </p>
           </CardContent>
         </Card>
+        </motion.div>
       )}
     </div>
   );

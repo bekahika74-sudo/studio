@@ -25,7 +25,8 @@
     "sampleQuestion2": "Calentamiento adecuado",
     "sampleQuestion3": "¿Cardio antes o después de las pesas?",
     "errorTitle": "¡Oh, no! Algo salió mal.",
-    "errorDescription": "No se pudo obtener el consejo del entrenador de IA. Por favor, comprueba tu clave de API e inténtalo de nuevo."
+    "errorDescription": "No se pudo obtener el consejo del entrenador de IA. Por favor, comprueba tu clave de API e inténtalo de nuevo.",
+    "typing": "IA está escribiendo..."
   },
   "exerciseList": {
     "allExercises": "Todos los Ejercicios",
@@ -68,7 +69,9 @@
   },
   "settings": {
     "title": "Configuración",
-    "language": "Idioma"
+    "language": "Idioma",
+    "enableSounds": "Activar Sonidos",
+    "enableAnimations": "Activar Animaciones"
   },
   "themeToggle": "Cambiar tema",
   "exercises": {

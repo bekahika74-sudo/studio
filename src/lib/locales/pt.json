@@ -25,7 +25,8 @@
     "sampleQuestion2": "Aquecimento adequado",
     "sampleQuestion3": "Cárdio antes ou depois dos pesos?",
     "errorTitle": "Ah, não! Algo deu errado.",
-    "errorDescription": "Não foi possível obter conselhos do treinador de IA. Verifique sua chave de API e tente novamente."
+    "errorDescription": "Não foi possível obter conselhos do treinador de IA. Verifique sua chave de API e tente novamente.",
+    "typing": "IA está a escrever..."
   },
   "exerciseList": {
     "allExercises": "Todos os Exercícios",
@@ -68,7 +69,9 @@
   },
   "settings": {
     "title": "Configurações",
-    "language": "Idioma"
+    "language": "Idioma",
+    "enableSounds": "Ativar Sons",
+    "enableAnimations": "Ativar Animações"
   },
   "themeToggle": "Alternar tema",
   "exercises": {

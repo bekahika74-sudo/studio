@@ -27,6 +27,9 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { useI18n } from '@/lib/i18n';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useSettings } from '@/contexts/settings-context';
+import { useSound } from '@/hooks/use-sound';
 
 type CustomExercise = {
   id: string;
@@ -75,21 +78,27 @@ export function UserWorkouts() {
   const [editingWorkout, setEditingWorkout] = useState<CustomExercise | null>(null);
   const [isFormOpen, setIsFormOpen] = useState(false);
   const { t } = useI18n();
+  const { animationsEnabled } = useSettings();
+  const playSuccessSound = useSound('/success.mp3');
+  const playDeleteSound = useSound('/click.mp3', 0.7);
   
   const simpleId = () => `id_${Date.now()}_${Math.random()}`;
 
   const handleAddWorkout = (workout: Omit<CustomExercise, 'id'>) => {
     setWorkouts(current => [...current, { ...workout, id: simpleId() }]);
     setIsFormOpen(false);
+    playSuccessSound();
   };
   
   const handleEditWorkout = (workout: CustomExercise) => {
     setWorkouts(current => current.map(w => w.id === workout.id ? workout : w));
     setEditingWorkout(null);
     setIsFormOpen(false);
+    playSuccessSound();
   }
 
   const handleDeleteWorkout = (id: string) => {
+    playDeleteSound();
     setWorkouts(current => current.filter(w => w.id !== id));
   };
   
@@ -141,8 +150,17 @@ export function UserWorkouts() {
 
       {workouts.length > 0 ? (
         <div className="space-y-4">
+          <AnimatePresence>
           {workouts.map(workout => (
-            <Card key={workout.id}>
+            <motion.div
+                key={workout.id}
+                layout
+                initial={animationsEnabled ? { opacity: 0, scale: 0.8 } : false}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.8 }}
+                transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+            >
+            <Card>
               <CardHeader>
                 <CardTitle>{workout.name}</CardTitle>
                 {workout.reps && <CardDescription>{workout.reps}</CardDescription>}
@@ -161,7 +179,9 @@ export function UserWorkouts() {
                 </Button>
               </CardFooter>
             </Card>
+            </motion.div>
           ))}
+          </AnimatePresence>
         </div>
       ) : (
         <div className="text-center py-16 border-2 border-dashed rounded-lg">
